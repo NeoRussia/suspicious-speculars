@@ -1,0 +1,76 @@
+buildscript {
+    repositories {
+        maven { url 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+// Goog Companion - client-side helper shipped by suspicious-launcher.
+//
+// One job so far: register a shadow-pass callback with Demonica and submit floodfill voxels for
+// geometry the terrain pass cannot see (invisible light blocks, bloom-layer lamps, train hulls).
+// The seam is a public API (net.irisshaders.iris.api.v0.IrisShadowRenderCallback); nothing here
+// touches Susy-Core, and there is no compile-time dependency on Demonica.
+//
+//
+// Where the built jar goes: goog-companion.jar beside this file, in the shader repository
+// (suspicious-speculars), because that is where every artefact the launcher fetches lives. The
+// launcher's bundle.py copies it into the patch data, so it is installed into mods/ together with
+// the shader on the next launcher run. To publish a new build:
+//
+//   gradle build
+//   copy build\libs\goog-companion-<version>.jar <repo>\companion\goog-companion.jar
+//
+// 1.12.2 + ForgeGradle 2.3 predates Gradle 9: build with Gradle 4.10.3 and JAVA_HOME pointing at
+// Zulu 8, e.g.
+//
+//   set JAVA_HOME=C:\Program Files\Zulu\zulu-8
+//   %USERPROFILE%\.gradle\wrapper\dists\gradle-4.10.3-bin\<hash>\gradle-4.10.3\bin\gradle.bat build
+
+def baseFile = file('build.base')
+def buildNumberFile = file('build.number')
+String buildBase = '0.1.0'
+if (!baseFile.exists() || baseFile.text.trim() != buildBase) {
+    baseFile.text = buildBase
+    buildNumberFile.text = '0'
+}
+int nextBuild = (buildNumberFile.exists() ? buildNumberFile.text.trim().toInteger() : 0) + 1
+
+// The first build of a base version is the release itself ("0.1.0"); later builds from the
+// same base are numbered pre-releases of the next one ("0.1.0-2").
+version = nextBuild == 1 ? buildBase : "${buildBase}-${nextBuild}"
+group = 'googcompanion'
+archivesBaseName = 'goog-companion'
+
+minecraft {
+    version = '1.12.2-14.23.5.2838' // last 1.12.2 build with a published -userdev; runs fine on 2860
+    runDir = 'run'
+    mappings = 'stable_39'
+}
+
+tasks.withType(JavaCompile) {
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
+}
+
+dependencies {
+    // nothing beyond Minecraft and Forge
+}
+
+processResources {
+    // mcmod.info carries ${version}; the build script is the only place the number lives
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') {
+        expand version: project.version
+    }
+}
+
+jar {
+    manifest {
+        attributes 'Implementation-Title': 'Goog Companion', 'Implementation-Version': project.version
+    }
+}

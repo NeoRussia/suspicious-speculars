@@ -1,0 +1,5 @@
+# build output of the companion mod (source lives here, the jar is committed beside build.gradle)
+companion/build/
+companion/.gradle/
+companion/build.base
+*.log
