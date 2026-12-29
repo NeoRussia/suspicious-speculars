@@ -1,4 +1,4 @@
 MANIFEST	1
-VERSION	2026-12-12.6
-PACK	Suspicious Speculars - Eclipse Addon.zip	f67b329635eb7e4e63ecd0259bb530134172907ea0fa3677cdc2cd2d938e21e9	https://raw.githubusercontent.com/NeoRussia/suspicious-speculars/main/packs/Suspicious%20Speculars%20-%20Eclipse%20Addon.zip
-PACK	Suspicious Speculars.zip	63461fde09c25e8e7c00ce3d8495afd108259ae486cf563c61c0ebcb39922669	https://raw.githubusercontent.com/NeoRussia/suspicious-speculars/main/packs/Suspicious%20Speculars.zip
+VERSION	2026-12-28.1
+PACK	Suspicious Speculars - Eclipse Addon.zip	7955c3cd7f18613d9f80cac61249d2a7eab2e0a05b96e8df8c9d459c25374e0d	https://raw.githubusercontent.com/NeoRussia/suspicious-speculars/main/packs/Suspicious%20Speculars%20-%20Eclipse%20Addon.zip
+PACK	Suspicious Speculars.zip	2a3ecfb8123e34b7fae3470be07de59a44774a871b16dd3e6e030913207f7f39	https://raw.githubusercontent.com/NeoRussia/suspicious-speculars/main/packs/Suspicious%20Speculars.zip

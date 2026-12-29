@@ -11,9 +11,9 @@ and the tools that generate these files live in the other repository.
 
 | File | Size |
 |---|---|
-| `packs/Suspicious Speculars.zip` | 1,840,516 B (1.76 MB) |
-| `packs/Suspicious Speculars - Eclipse Addon.zip` | 140,863 B (0.13 MB) |
-| `patch/patch-<hash>.zip` | 349,632 B (0.33 MB) |
+| `packs/Suspicious Speculars.zip` | 1,884,653 B (1.80 MB) |
+| `packs/Suspicious Speculars - Eclipse Addon.zip` | 143,795 B (0.14 MB) |
+| `patch/patch-<hash>.zip` | 350,632 B (0.33 MB) |
 | `companion/goog-companion.jar` | 193,572 B (0.18 MB) |
 | `packs.txt`, `patch/patch.txt` | manifests, a few hundred bytes |
 
